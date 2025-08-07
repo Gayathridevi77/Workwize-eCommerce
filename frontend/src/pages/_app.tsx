@@ -1,0 +1,14 @@
+import '../styles/globals.css'
+import type { AppProps } from 'next/app'
+import AppLayout from '../components/layouts/AppLayout'
+import { wrapper } from "../store/store";
+
+function MyApp({ Component, pageProps }: AppProps) {
+  return (
+    <AppLayout>
+      <Component {...pageProps}/>
+    </AppLayout>
+  )
+}
+
+export default wrapper.withRedux(MyApp);

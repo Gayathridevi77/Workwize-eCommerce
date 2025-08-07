@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  /* font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif; */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    color: white;
+    background: black;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Consolas', sans-serif;
+}
+
+a, p, label, button {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+h1 {
+  @apply text-4xl font-bold;
+}
+
+h2 {
+  @apply text-2xl font-semibold;
+}
+
+h3 {
+  @apply text-xl font-semibold;
+}
+
+.navbar a {
+  @apply font-bold text-lg hover:text-xl transition-all hover:bg-black hover:text-white px-3 py-2 rounded-md;
+}
+
+.btn {
+  @apply ring-1 ring-blue-500 bg-blue-300 px-6 py-2 font-bold
+  text-lg rounded-sm hover:shadow-md hover:bg-blue-100 transition-colors;
+}
+
+.btn-danger {
+  @apply bg-red-500 ring-red-700 hover:bg-red-300;
+}
+

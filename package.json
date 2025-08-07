@@ -1,0 +1,18 @@
+{
+  "name": "e-commerce-example-main",
+  "version": "1.0.0",
+  "description": "Please fork this repository to a private repository.",
+  "main": "index.js",
+  "scripts": {
+    "test" : "cucumber-js test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.1.0",
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^24.2.0",
+    "ts-node": "^10.9.2"
+  }
+}

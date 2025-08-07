@@ -1,0 +1,14 @@
+{
+    "username": "Johanna",
+    "password": "jj#7708",
+    "confPassword": "jj#7708",
+    "supplierName": "Test Supplier Demo",
+    "supplierAddress": "1234 test street",
+    "supplierDescription": "Demo supplier created for QA testing",
+    "productName": "Mobile",
+    "price": "55",
+    "imageurl": "abc.jpg",
+    "description" : "DemoTest"
+
+
+}

@@ -1,0 +1,58 @@
+version: "3.9"
+
+networks:
+  miniproject:
+    driver: bridge
+    external: true
+
+services:
+  frontend:
+    networks:
+      miniproject:
+    build: frontend
+    working_dir: /home/node
+    user: node
+    volumes:
+      - ./frontend/src/:/home/node
+    ports:
+      - "9021:3000"
+    command: bash -c "yarn install && yarn run dev"
+
+  backend:
+    networks:
+      miniproject:
+    build: backend
+    working_dir: /var/www/html
+    user: miniproject
+    volumes:
+      - ./backend/src/:/var/www/html
+    ports:
+      - "9022:80"
+    links:
+      - "db:mysql"
+
+  db:
+    image: mysql
+    restart: always
+    networks:
+      miniproject:
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db/data:/var/lib/mysql
+      - ./init.sql:/data/application/init.sql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --init-file /data/application/init.sql
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    networks:
+      miniproject:
+    ports:
+      - 9023:80
+    links:
+      - "db:mysql"
+    environment:
+      - PMA_ARBITRARY=1
