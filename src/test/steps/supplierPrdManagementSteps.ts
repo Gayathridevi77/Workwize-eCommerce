@@ -64,7 +64,7 @@ Given('User performs Login operations',{ timeout: 10000 }, async function () {
   await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[1]/input").fill(this.generatedEmail);
   await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[2]/input").fill(data.password);
   await pageFixture.page.locator("//button[text()='Login']").click();
-  await pageFixture.page.waitForTimeout(5000);         
+  await pageFixture.page.waitForTimeout(8000);         
 });
 
 Given('user creates a new item and adds the product',{ timeout: 10000 }, async function () { 

@@ -31,6 +31,6 @@ Given('Shopper adds the items to cart',{ timeout: 20000 }, async function () {
 Given('user checkouts all items in the cart',{ timeout: 20000 }, async function () {
    await pageFixture.page.locator("//a[text()='Checkout cart']").click();
    await pageFixture.page.locator("//button[text()='Checkout']").click();
-    await pageFixture.page.waitForTimeout(8000); 
+    await pageFixture.page.waitForTimeout(10000); 
   
 });
