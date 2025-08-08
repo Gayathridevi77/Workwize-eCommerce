@@ -75,14 +75,15 @@ Given('Supplier performs Login operations', async function () {
 
 Given('user creates a new item and adds the product', async function () { 
   await pageFixture.page.locator("//a[text()='Upload item']").click();
+  await pageFixture.page.waitForTimeout(5000); 
   await pageFixture.page.locator("//*[@id='name']").fill(data.productName);
   await pageFixture.page.locator("//*[@id='price']").fill(data.price);
   await pageFixture.page.locator("//*[@id='imageUrl']").fill(data.imageurl);
   await pageFixture.page.locator("//*[@id='description']").fill(data.description);
-  await pageFixture.page.waitForTimeout(5000); 
+  await pageFixture.page.waitForTimeout(10000); 
   await pageFixture.page.locator("//button[text()='Upload item']").waitFor({ state: 'attached' });
   await pageFixture.page.locator("//button[text()='Upload item']").click();
-
+  await pageFixture.page.waitForTimeout(3000);
 });
 
 Given('user verifies if the item is uploaded successfully', async function () {

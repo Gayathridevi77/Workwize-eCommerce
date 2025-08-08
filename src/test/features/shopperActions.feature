@@ -15,3 +15,4 @@ Scenario: Shopper registration is successful
   And Shopper adds the items to cart
   And user views and lists all the products
   And user checkouts all items in the cart
+  And user verifies the purchase history in my purchases tab

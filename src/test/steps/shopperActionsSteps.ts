@@ -52,7 +52,7 @@ Given('user views and lists all the products',{ timeout: 20000 }, async function
   const AfterXpath = "]/div/div[1]/h2"
 
   const addToCartCount = await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div").count();
-  for (let i = 1; i <= this.addToCartCount; i++) { 
+  for (let i = 1; i <= addToCartCount; i++) { 
     const itemLocator = await pageFixture.page.locator(beforeXpath + i + AfterXpath);
     const itemText = await itemLocator.textContent();
     console.log(`Item ${i}: ${itemText}`);
@@ -68,13 +68,49 @@ Given('Shopper adds the items to cart', async function () {
     const addToCartLocator = await pageFixture.page.locator(beforeXpath + i + AfterXpath);
     await addToCartLocator.waitFor({ state: 'visible'});
       await addToCartLocator.click();
-      console.log(`Clicked "Add to Cart" button at index ${i}`);
+      console.log(`Clicked "Add to Cart" button at index ${i}`); 
   }
 });
 
-Given('user checkouts all items in the cart',{ timeout: 20000 }, async function () {
-   await pageFixture.page.locator("//a[text()='Checkout cart']").click();
-   await pageFixture.page.locator("//button[text()='Checkout']").click();
-    await pageFixture.page.waitForTimeout(10000); 
+Given('user checkouts all items in the cart', async function () {
+  await pageFixture.page.locator("//a[text()='Checkout cart']").click();
+  const maxAttempts = 5;
+  let attempts = 0;
+  let totalText = "";
+
+do {
+  const totalZero = pageFixture.page.locator("//div[@class='flex flex-row justify-between mt-4']/h2");
+  totalText = (await totalZero.textContent() || '')
+                .replace(/\u00A0/g, ' ') // replace non-breaking spaces
+                .trim()
+                .replace(/\s+/g, ' ');   // collapse spaces/newlines
   
+  console.log(`Attempt ${attempts + 1}:`, JSON.stringify(totalText));
+  if (totalText !== "Total: € 0") {
+    const checkoutBtn = pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div[2]/button");
+   await pageFixture.page.waitForSelector("//*[@id='__next']/div/div[4]/main/div/div[2]/button", { state: 'visible' });
+   await checkoutBtn.click();
+    await pageFixture.page.waitForTimeout(5000);
+  }
+  attempts++;
+} while (attempts < maxAttempts && totalText !== "Total: € 0");
+});
+
+
+Given('user verifies the purchase history in my purchases tab', async function () {
+   await pageFixture.page.locator("//a[text()='My purchases']").click();
+   const purchaseHistoryText = pageFixture.page.locator('h1', { hasText: 'My purchase history' });
+    await expect(purchaseHistoryText).toBeVisible();
+
+    const purchasebeforeXpath= "//*[@id='__next']/div/div[4]/main/div/div/div[";
+    const purchaseAfterXpath = "]/div/div[1]/h2";
+    await pageFixture.page.waitForTimeout(20000); 
+   const purchaseDetails = await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div").count();
+   console.log(purchaseDetails);
+  for (let i = 1; i <= purchaseDetails; i++) { 
+    const purchaseHistoryLocator = await pageFixture.page.locator(purchasebeforeXpath + i + purchaseAfterXpath);
+    const purchaseHistoryList = await purchaseHistoryLocator.textContent();
+    console.log(`Purchase History ${i}: ${purchaseHistoryList}`);
+  }
+
 });
