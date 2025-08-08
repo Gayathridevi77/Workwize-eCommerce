@@ -25,17 +25,17 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
    
    Run the tests with: npm test
 
-###Project Structure
+### Project Structure
 
 ├── Manual Test Plan
 
 ├── src
 
      │   ├── hooks
-     
      │   └── test     
               ├── features               
-              ├── Steps               
+              ├── Steps  
+              
 ├──cucumber.json            
 ├── package.json            
 ├── tsconfig.json           
