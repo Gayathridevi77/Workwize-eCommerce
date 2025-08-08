@@ -30,7 +30,6 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
 ├── Manual Test Plan
 
 ├── src
-
      │   ├── hooks
      │   └── test     
               ├── features               
