@@ -3,6 +3,7 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
 ## Prerequisites
 - Node.js (v14 or newer recommended)-> v22
 - npm (comes with Node.js)
+  
 ## Installation
 ### Clone the repository:
    git clone “https://github.com/Gayathridevi77/Workwize-eCommerce.git”
@@ -14,7 +15,7 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
    
    npx playwright install
    
-   Running Tests
+### Running Tests
    
    Run the tests with: npm test
 
