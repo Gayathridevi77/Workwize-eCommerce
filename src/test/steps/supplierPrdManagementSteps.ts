@@ -15,21 +15,23 @@ Given('User clicks on Register link', async function () {
       
 
 Given('User enters the Name as {string}', async function (string) {
-  await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[1]/input").fill(data.username);
+  await pageFixture.page.locator("//label[text()='Name']/following-sibling::input").waitFor({ state: 'attached' });
+  await pageFixture.page.locator("//label[text()='Name']/following-sibling::input").fill(data.username);
 });
 
 
 Given('User enter the Email as {string}', async function (string) {
-  this.generatedEmail = `user_${Math.random().toString(36).substring(2, 5)}@example.com`; 
- await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[2]/input").fill(this.generatedEmail);
+  this.generatedEmail = `user_${Math.random().toString(36).substring(2, 5)}@example.com`;
+  await pageFixture.page.locator("//label[text()='Email']/following-sibling::input").waitFor({ state: 'attached' }); 
+ await pageFixture.page.locator("//label[text()='Email']/following-sibling::input").fill(this.generatedEmail);
 });
 
 Given('user enters the Password as {string}', async function (password:string ) {
-  await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[3]/input").fill(data.password);
+  await pageFixture.page.locator("//label[text()='Password']/following-sibling::input").fill(data.password);
 });
 
 Given('user enters the Password Confirmation as {string}', async function (confPassword:string) {
-  await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[4]/input").fill(data.confPassword);   
+  await pageFixture.page.locator("//label[text()='Password confirmation']/following-sibling::input").fill(data.confPassword);   
 });
 
 Given('user clicks on supplier checkbox', async function () {
@@ -49,25 +51,29 @@ Given('user enters Supplier Description as {string}', async function (supplierDe
   await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div[2]/div[3]/input").fill(data.supplierDescription);
 });
 
-When('user clicks on Register button', async function () {
+Given('user clicks on Register button', async function () {
+  await pageFixture.page.locator("//button[text()='Register']").waitFor({ state: 'attached' });
     await pageFixture.page.locator("//button[text()='Register']").click();
   
 });
 
-Then('Registration should be success',{ timeout: 15000 }, async function () {
+Then('Registration should be success',{ timeout: 10000 }, async function () {
+  await pageFixture.page.locator("//a[text()='Login']").waitFor({ state: 'attached' });
     await expect(pageFixture.page.locator('text=Login')).toBeVisible();
-    await pageFixture.page.waitForTimeout(10000); 
+   await pageFixture.page.waitForTimeout(8000); 
     
 });
 
-Given('User performs Login operations',{ timeout: 10000 }, async function () { 
+Given('Supplier performs Login operations', async function () {
+  await pageFixture.page.locator("//a[text()='Login']").click();
+  await pageFixture.page.waitForTimeout(10000);  
   await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[1]/input").fill(this.generatedEmail);
   await pageFixture.page.locator("//*[@id='__next']/div/div[4]/main/div/div/div[2]/input").fill(data.password);
   await pageFixture.page.locator("//button[text()='Login']").click();
-  await pageFixture.page.waitForTimeout(8000);         
+  await pageFixture.page.waitForTimeout(10000);         
 });
 
-Given('user creates a new item and adds the product',{ timeout: 10000 }, async function () { 
+Given('user creates a new item and adds the product', async function () { 
   await pageFixture.page.locator("//a[text()='Upload item']").click();
   await pageFixture.page.locator("//*[@id='name']").fill(data.productName);
   await pageFixture.page.locator("//*[@id='price']").fill(data.price);
@@ -79,17 +85,15 @@ Given('user creates a new item and adds the product',{ timeout: 10000 }, async f
 
 });
 
-Given('user verifies if the item is uploaded successfully',{ timeout: 10000 }, async function () {
+Given('user verifies if the item is uploaded successfully', async function () {
 
   const uploadedItemsHeader = pageFixture.page.locator("//h1[text()='Uploaded items']");
-  const productTitle = pageFixture.page.locator(`//h2[text()='${data.productName}']`);
-  await pageFixture.page.waitForTimeout(5000);  
+  const productTitle = pageFixture.page.locator(`//h2[text()='${data.productName}']`); 
   console.log(`Product "${data.productName}" is visible`);
   if (await uploadedItemsHeader.isVisible()) {
     console.log('Uploaded items section is visible');
   }
-  await pageFixture.page.waitForTimeout(3000); 
-
+   await pageFixture.page.waitForTimeout(5000);
   if (await productTitle.isVisible()) {
       console.log(`Product "${data.productName}" is visible`);
     } else {

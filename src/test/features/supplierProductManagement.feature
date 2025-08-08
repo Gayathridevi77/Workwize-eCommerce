@@ -15,6 +15,6 @@ Scenario: Supplier registration is successful
   And user enters Supplier Description as "supplierDescription"
   When user clicks on Register button
   Then Registration should be success
-  And User performs Login operations
+  And Supplier performs Login operations
   And user creates a new item and adds the product
   Then user verifies if the item is uploaded successfully

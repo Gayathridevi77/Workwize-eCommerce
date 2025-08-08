@@ -8,7 +8,8 @@
     "productName": "Mobile",
     "price": "55",
     "imageurl": "abc.jpg",
-    "description" : "DemoTest"
-
-
+    "description" : "DemoTest",
+    "shoppername": "Reenu",
+    "shopperpassword": "reenu#7708",
+    "shopperConfPassword": "reenu#7708"
 }
