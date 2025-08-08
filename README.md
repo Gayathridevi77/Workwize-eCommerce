@@ -9,8 +9,12 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
    cd <your-repo-folder>
 ### Install the dependencies:
    npm install
+   
    install Playwright browsers (needed for running tests):
+   
    npx playwright install
+   
    Running Tests
+   
    Run the tests with: npm test
 
