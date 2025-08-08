@@ -1,13 +1,19 @@
 # Playwright + TypeScript + Cucumber BDD Test Setup
+
 This project uses **Playwright** for browser automation, **TypeScript** as the language, and **Cucumber** to write BDD-style tests.
+
 ## Prerequisites
+
 - Node.js (v14 or newer recommended)-> v22
+  
 - npm (comes with Node.js)
   
 ## Installation
 ### Clone the repository:
+
    git clone “https://github.com/Gayathridevi77/Workwize-eCommerce.git”
-   cd <your-repo-folder>
+   
+   cd your-repo-folder
 ### Install the dependencies:
    npm install
    
