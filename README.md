@@ -15,13 +15,15 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
    
    cd your-repo-folder
 ### Install the dependencies:
-   npm install
-   
-   install Playwright browsers (needed for running tests):
+   npm install -D @playwright/test
    
    npx playwright install
 
    npm install --save -dev@cucumber/cucumber
+
+   npm install -D typescript
+
+   Configure tsconfig.json file and cucumber.json file in your project root
    
 ### Running Tests
    
