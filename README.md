@@ -20,6 +20,8 @@ This project uses **Playwright** for browser automation, **TypeScript** as the l
    install Playwright browsers (needed for running tests):
    
    npx playwright install
+
+   npm install --save -dev@cucumber/cucumber
    
 ### Running Tests
    
